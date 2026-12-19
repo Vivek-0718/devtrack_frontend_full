@@ -2,10 +2,10 @@ import axios from 'axios'
 import { useAuthStore } from '../store/authStore.js'
 
 export const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || '',
+  baseURL: import.meta.env.VITE_API_BASE_URL || "",
   timeout: 15_000,
-  headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-})
+  headers: { Accept: "application/json", "Content-Type": "application/json" },
+});
 
 api.interceptors.request.use((config) => {
   const token = useAuthStore.getState().token
