@@ -1,11 +1,16 @@
-import { create } from 'zustand'
+import { create } from "zustand";
 
-// Keep bearer credentials in memory only. The current API has no refresh or
-// HttpOnly-cookie endpoint, so a page reload intentionally requires sign-in.
+// The JWT lives in an HttpOnly cookie set by the server, so JavaScript never
+// sees it. The store only keeps the user. On page load, call /api/auth/me
+// to restore the session from the cookie.
 export const useAuthStore = create((set) => ({
-  token: null,
   user: null,
   isAuthenticated: false,
-  setSession: ({ token, user }) => set({ token, user, isAuthenticated: Boolean(token) }),
-  clearSession: () => set({ token: null, user: null, isAuthenticated: false }),
-}))
+  initialized: false,
+
+  setSession: ({ user }) =>
+    set({ user, isAuthenticated: Boolean(user), initialized: true }),
+
+  clearSession: () =>
+    set({ user: null, isAuthenticated: false, initialized: true }),
+}));
