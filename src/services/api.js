@@ -25,25 +25,6 @@ api.interceptors.response.use(
 );
 
 api.interceptors.request.use((config) => {
-  const token = useAuthStore.getState().token;
-  if (token) config.headers.Authorization = `Bearer ${token}`;
-  return config;
-});
-
-api.interceptors.response.use(
-  (response) => response,
-  (error) => {
-    if (
-      error.response?.status === 401 &&
-      !error.config?.url?.includes("/api/auth/login")
-    ) {
-      useAuthStore.getState().clearSession();
-    }
-    return Promise.reject(error);
-  },
-);
-
-api.interceptors.request.use((config) => {
   const method = (config.method || "get").toLowerCase();
   if (!["get", "head", "options"].includes(method)) {
     const match = document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]*)/);
