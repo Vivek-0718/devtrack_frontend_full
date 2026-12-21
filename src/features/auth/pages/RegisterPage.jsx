@@ -8,8 +8,7 @@ import { Eye, EyeOff, LoaderCircle } from "lucide-react";
 import AuthLayout from "./AuthLayout.jsx";
 import FormField from "../../../components/ui/FormField.jsx";
 import Button from "../../../components/ui/Button.jsx";
-import { authService, getRegisteredUser } from "../services/authService.js";
-import { useAuthStore } from "../../../store/authStore.js";
+import { authService } from "../services/authService.js";
 import { getApiError } from "../../../services/api.js";
 
 const schema = z
@@ -26,14 +25,13 @@ const schema = z
 
 export default function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false);
-  const setSession = useAuthStore((state) => state.setSession);
   const navigate = useNavigate();
   const form = useForm({
     resolver: zodResolver(schema),
     defaultValues: { name: "", email: "", password: "", confirmPassword: "" },
   });
   const register = useMutation({
-    mutationFn: async ({ confirmPassword, ...payload }) => {
+    mutationFn: async ({...payload }) => {
       const user = await authService.register(payload);
       try {
         const session = await authService.login({
