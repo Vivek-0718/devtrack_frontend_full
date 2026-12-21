@@ -21,8 +21,11 @@ export async function restoreSession() {
   try {
     const user = await authService.me();
     useAuthStore.getState().setSession({ user });
-  } catch (e) {
-    console.error("restoreSession failed", e); // remove once it works
+  } catch (error) {
+    if (error.response?.status !== 401) {
+      console.error("Session restoration failed:", error);
+    }
+
     useAuthStore.getState().clearSession();
   }
 }
